@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA — Future Is Now</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#050509;
+    --text:#f7f7fb;
+    --muted:#9292a5;
+    --line:rgba(255,255,255,.09);
+    --glass:rgba(255,255,255,.045);
+    --accent:#8b5cf6;
+    --accent2:#06b6d4;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* ================= BACKGROUND ================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-2;
+
+    background:
+        radial-gradient(circle at 20% 20%,rgba(139,92,246,.17),transparent 28%),
+        radial-gradient(circle at 80% 30%,rgba(6,182,212,.12),transparent 25%),
+        radial-gradient(circle at 50% 90%,rgba(236,72,153,.08),transparent 30%);
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    opacity:.25;
+
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+
+    background-size:60px 60px;
+
+    mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(1100px,92%);
+    height:68px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 25px;
+
+    border:1px solid var(--line);
+    border-radius:22px;
+
+    background:rgba(10,10,16,.62);
+    backdrop-filter:blur(20px);
+
+    z-index:100;
+    box-shadow:0 20px 80px rgba(0,0,0,.35);
+}
+
+.logo{
+    font-size:21px;
+    font-weight:900;
+    letter-spacing:-1px;
+}
+
+.logo span{
+    color:var(--accent);
+}
+
+.links{
+    display:flex;
+    gap:30px;
+}
+
+.links a{
+    color:#aaa;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+.links a:hover{
+    color:white;
+}
+
+.nav-btn{
+    text-decoration:none;
+    color:white;
+    font-size:13px;
+    font-weight:700;
+
+    padding:12px 18px;
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+
+    box-shadow:0 0 30px rgba(139,92,246,.25);
+
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 40px rgba(139,92,246,.5);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+
+    padding:150px 20px 100px;
+
+    position:relative;
+}
+
+.hero-content{
+    max-width:1000px;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+
+    padding:9px 15px;
+    border-radius:100px;
+
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.035);
+
+    color:#bbb;
+    font-size:12px;
+
+    margin-bottom:30px;
+
+    animation:float 4s ease-in-out infinite;
+}
+
+.dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#22c55e;
+    box-shadow:0 0 15px #22c55e;
+}
+
+h1{
+    font-size:clamp(55px,9vw,120px);
+    line-height:.9;
+    letter-spacing:-7px;
+    font-weight:900;
+
+    background:linear-gradient(
+        110deg,
+        #fff 20%,
+        #a78bfa 45%,
+        #22d3ee 70%,
+        #fff
+    );
+
+    background-size:300%;
+
+    -webkit-background-clip:text;
+    color:transparent;
+
+    animation:gradient 7s ease infinite;
+}
+
+.hero p{
+    max-width:650px;
+    margin:35px auto;
+
+    color:#9292a5;
+    font-size:17px;
+    line-height:1.8;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.primary,
+.secondary{
+    padding:15px 23px;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:700;
+    font-size:14px;
+    transition:.35s;
+}
+
+.primary{
+    color:white;
+    background:white;
+    color:#050509;
+}
+
+.primary:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 40px rgba(255,255,255,.18);
+}
+
+.secondary{
+    color:white;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.04);
+}
+
+.secondary:hover{
+    background:rgba(255,255,255,.09);
+    transform:translateY(-4px);
+}
+
+/* ================= ORBIT ================= */
+
+.orbit{
+    position:absolute;
+    width:500px;
+    height:500px;
+
+    border:1px solid rgba(139,92,246,.12);
+    border-radius:50%;
+
+    z-index:-1;
+
+    animation:spin 20s linear infinite;
+}
+
+.orbit::before,
+.orbit::after{
+    content:"";
+    position:absolute;
+
+    width:12px;
+    height:12px;
+
+    border-radius:50%;
+
+    background:#8b5cf6;
+
+    box-shadow:0 0 30px #8b5cf6;
+}
+
+.orbit::before{
+    top:20px;
+    left:50%;
+}
+
+.orbit::after{
+    bottom:70px;
+    right:20px;
+    background:#06b6d4;
+    box-shadow:0 0 30px #06b6d4;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    max-width:1050px;
+    margin:-20px auto 120px;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+
+    border:1px solid var(--line);
+    border-radius:25px;
+
+    background:rgba(255,255,255,.025);
+    backdrop-filter:blur(20px);
+
+    overflow:hidden;
+}
+
+.stat{
+    padding:35px;
+    text-align:center;
+    border-right:1px solid var(--line);
+}
+
+.stat:last-child{
+    border:none;
+}
+
+.stat h2{
+    font-size:36px;
+}
+
+.stat p{
+    color:#777;
+    font-size:13px;
+    margin-top:8px;
+}
+
+/* ================= SECTION ================= */
+
+section{
+    max-width:1150px;
+    margin:auto;
+    padding:100px 25px;
+}
+
+.section-label{
+    color:#8b5cf6;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:15px;
+}
+
+.section-title{
+    font-size:clamp(35px,5vw,65px);
+    letter-spacing:-3px;
+    line-height:1;
+    max-width:700px;
+}
+
+.section-sub{
+    color:#777;
+    max-width:550px;
+    line-height:1.8;
+    margin-top:20px;
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+    margin-top:60px;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.card{
+    min-height:310px;
+
+    padding:30px;
+
+    border:1px solid var(--line);
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.07),
+            rgba(255,255,255,.015)
+        );
+
+    position:relative;
+    overflow:hidden;
+
+    transition:.5s;
+}
+
+.card::before{
+    content:"";
+
+    position:absolute;
+    width:180px;
+    height:180px;
+
+    top:-100px;
+    right:-80px;
+
+    border-radius:50%;
+
+    background:var(--accent);
+    filter:blur(70px);
+    opacity:.15;
+
+    transition:.5s;
+}
+
+.card:hover{
+    transform:translateY(-12px);
+    border-color:rgba(139,92,246,.4);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.45),
+        0 0 50px rgba(139,92,246,.08);
+}
+
+.card:hover::before{
+    opacity:.35;
+}
+
+.icon{
+    width:52px;
+    height:52px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:16px;
+
+    background:rgba(139,92,246,.12);
+    border:1px solid rgba(139,92,246,.2);
+
+    font-size:23px;
+
+    margin-bottom:80px;
+}
+
+.card h3{
+    font-size:22px;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#777;
+    line-height:1.7;
+    font-size:14px;
+}
+
+/* ================= BIG SHOWCASE ================= */
+
+.showcase{
+    margin-top:60px;
+
+    min-height:500px;
+
+    border:1px solid var(--line);
+    border-radius:30px;
+
+    background:
+        radial-gradient(
+            circle at 70% 30%,
+            rgba(139,92,246,.18),
+            transparent 35%
+        ),
+        rgba(255,255,255,.025);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    position:relative;
+    overflow:hidden;
+}
+
+.core{
+    width:220px;
+    height:220px;
+
+    border-radius:50%;
+
+    background:
+        radial-gradient(circle at 35% 30%,#fff,transparent 7%),
+        radial-gradient(circle,#8b5cf6,#25114f 60%,#050509);
+
+    box-shadow:
+        0 0 50px rgba(139,92,246,.5),
+        0 0 150px rgba(139,92,246,.25);
+
+    animation:pulse 4s ease-in-out infinite;
+}
+
+.ring{
+    position:absolute;
+    width:420px;
+    height:420px;
+
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:50%;
+
+    transform:rotateX(65deg) rotateZ(20deg);
+
+    animation:spin 12s linear infinite;
+}
+
+.ring2{
+    width:520px;
+    height:520px;
+
+    transform:rotateX(70deg) rotateY(20deg);
+
+    animation-direction:reverse;
+}
+
+/* ================= CTA ================= */
+
+.cta{
+    text-align:center;
+    padding:130px 20px;
+}
+
+.cta h2{
+    font-size:clamp(45px,7vw,85px);
+    letter-spacing:-5px;
+    line-height:.95;
+}
+
+.cta p{
+    color:#777;
+    margin:25px auto 35px;
+    max-width:500px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    border-top:1px solid var(--line);
+    padding:35px 25px;
+
+    display:flex;
+    justify-content:space-between;
+
+    max-width:1150px;
+    margin:auto;
+
+    color:#555;
+    font-size:12px;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes gradient{
+    0%,100%{background-position:0%}
+    50%{background-position:100%}
+}
+
+@keyframes spin{
+    from{transform:rotate(0)}
+    to{transform:rotate(360deg)}
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+        box-shadow:0 0 50px rgba(139,92,246,.5),
+                   0 0 150px rgba(139,92,246,.25);
+    }
+
+    50%{
+        transform:scale(1.08);
+        box-shadow:0 0 80px rgba(139,92,246,.7),
+                   0 0 220px rgba(139,92,246,.35);
+    }
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:800px){
+
+    .links{
+        display:none;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+        width:90%;
+    }
+
+    .stat{
+        border-right:none;
+        border-bottom:1px solid var(--line);
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .orbit{
+        width:350px;
+        height:350px;
+    }
+
+    h1{
+        letter-spacing:-4px;
+    }
+
+    footer{
+        flex-direction:column;
+        gap:10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">
+        NEX<span>ORA</span>
+    </div>
+
+    <div class="links">
+        <a href="#vision">Vision</a>
+        <a href="#features">Features</a>
+        <a href="#future">Future</a>
+    </div>
+
+    <a href="#future" class="nav-btn">
+        Explore →
+    </a>
+
+</nav>
+
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <div class="orbit"></div>
+
+    <div class="hero-content">
+
+        <div class="badge">
+            <span class="dot"></span>
+            THE NEXT DIGITAL ERA
+        </div>
+
+        <h1>
+            BUILD<br>
+            BEYOND.
+        </h1>
+
+        <p>
+            We don't build ordinary digital experiences.
+            We engineer interfaces that feel like they
+            arrived from the future.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#features" class="primary">
+                Discover the System
+            </a>
+
+            <a href="#future" class="secondary">
+                Enter the Future ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- STATS -->
+
+<div class="stats">
+
+    <div class="stat">
+        <h2>99.9%</h2>
+        <p>System Reliability</p>
+    </div>
+
+    <div class="stat">
+        <h2>24/7</h2>
+        <p>Always Evolving</p>
+    </div>
+
+    <div class="stat">
+        <h2>∞</h2>
+        <p>Possibilities</p>
+    </div>
+
+</div>
+
+
+<!-- VISION -->
+
+<section id="vision">
+
+    <div class="section-label">
+        OUR VISION
+    </div>
+
+    <div class="section-title">
+        Technology should feel
+        <strong>alive.</strong>
+    </div>
+
+    <p class="section-sub">
+        Every interaction should have purpose.
+        Every pixel should communicate.
+        Every experience should leave a memory.
+    </p>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section id="features">
+
+    <div class="section-label">
+        THE SYSTEM
+    </div>
+
+    <div class="section-title">
+        Designed for the
+        <strong>impossible.</strong>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon">✦</div>
+
+            <h3>Adaptive Intelligence</h3>
+
+            <p>
+                Interfaces that adapt to people,
+                context and behavior instead of
+                forcing everyone into the same experience.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">◈</div>
+
+            <h3>Immersive Design</h3>
+
+            <p>
+                Depth, motion, light and interaction
+                combine to create an experience that
+                feels almost physical.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">⌁</div>
+
+            <h3>Infinite Scale</h3>
+
+            <p>
+                Built with a system-first mindset,
+                allowing ideas to grow without
+                sacrificing speed or simplicity.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SHOWCASE -->
+
+<section id="future">
+
+    <div class="section-label">
+        THE FUTURE
+    </div>
+
+    <div class="section-title">
+        This is only
+        <strong>version one.</strong>
+    </div>
+
+    <div class="showcase">
+
+        <div class="ring"></div>
+        <div class="ring ring2"></div>
+
+        <div class="core"></div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<div class="cta">
+
+    <h2>
+        READY TO<br>
+        GO BEYOND?
+    </h2>
+
+    <p>
+        The future doesn't wait for perfect.
+        It waits for someone bold enough to build it.
+    </p>
+
+    <a href="#" class="primary">
+        Start Something Extraordinary →
+    </a>
+
+</div>
+
+
+<footer>
+
+    <div>
+        © 2026 NEXORA
+    </div>
+
+    <div>
+        Designed beyond the ordinary.
+    </div>
+
+</footer>
+
+</body>
+</html>
